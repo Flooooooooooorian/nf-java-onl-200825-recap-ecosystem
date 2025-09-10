@@ -20,7 +20,13 @@ public class ShopService {
             products.add(productToOrder);
         }
 
-        Order newOrder = new Order(UUID.randomUUID().toString(), Instant.now().truncatedTo(ChronoUnit.SECONDS), products);
+//        Order newOrder = new Order(UUID.randomUUID().toString(), Instant.now().truncatedTo(ChronoUnit.SECONDS), products);
+        Order newOrder = Order.builder()
+                .id(UUID.randomUUID().toString())
+                .createdAt(Instant.now().truncatedTo(ChronoUnit.SECONDS))
+                .products(products)
+                .status(OrderStatus.PROCESSING)
+                .build();
 
         return orderRepo.addOrder(newOrder);
     }

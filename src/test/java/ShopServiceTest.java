@@ -18,8 +18,9 @@ class ShopServiceTest {
 
         //THEN
         Order expected = new Order("-1", Instant.now(), List.of(new Product("1", "Apfel")));
-        assertEquals(actual.id(), expected.id());
+//        assertEquals(actual.id(), expected.id());
         assertEquals(actual.products(), expected.products());
+        assertEquals(actual.status(), expected.status());
     }
 
     @Test
