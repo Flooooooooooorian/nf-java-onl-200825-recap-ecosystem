@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -34,5 +35,53 @@ class ShopServiceTest {
 
         //THEN
         assertNull(actual);
+    }
+
+    @Test
+    void getOrderByStatus_emptyList() {
+        //GIVEN
+        ShopService shopService = new ShopService();
+        OrderStatus status = OrderStatus.PROCESSING;
+
+        //WHEN
+        List<Order> actual = shopService.getOrderByStatus(status);
+
+        //THEN
+        List<Order> expected = Collections.emptyList();
+        assertEquals(actual, expected);
+    }
+
+    @Test
+    void getOrderByStatus_returnOrder() {
+        //GIVEN
+        ShopService shopService = new ShopService();
+        List<String> productsIds = List.of("1");
+        Order expectedOrder = shopService.addOrder(productsIds);
+
+        OrderStatus status = OrderStatus.PROCESSING;
+
+        //WHEN
+        List<Order> actual = shopService.getOrderByStatus(status);
+
+        //THEN
+        List<Order> expected = List.of(expectedOrder);
+        assertEquals(actual, expected);
+    }
+
+    @Test
+    void getOrderByStatus() {
+        //GIVEN
+        ShopService shopService = new ShopService();
+        List<String> productsIds = List.of("1");
+        Order expectedOrder = shopService.addOrder(productsIds);
+
+        OrderStatus status = OrderStatus.COMPLETED;
+
+        //WHEN
+        List<Order> actual = shopService.getOrderByStatus(status);
+
+        //THEN
+        List<Order> expected = Collections.emptyList();
+        assertEquals(actual, expected);
     }
 }
