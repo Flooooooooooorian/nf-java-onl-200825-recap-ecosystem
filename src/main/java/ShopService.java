@@ -24,7 +24,7 @@ public class ShopService {
 //        Order newOrder = new Order(UUID.randomUUID().toString(), Instant.now().truncatedTo(ChronoUnit.SECONDS), products);
         Order newOrder = Order.builder()
                 .id(UUID.randomUUID().toString())
-                .createdAt(Instant.now().truncatedTo(ChronoUnit.SECONDS))
+                .createdAt(Instant.now())
                 .products(products)
                 .status(OrderStatus.PROCESSING)
                 .build();
@@ -36,5 +36,11 @@ public class ShopService {
         return orderRepo.getOrders().stream()
                 .filter(order -> order.status().equals(status))
                 .toList();
+    }
+
+    public Optional<Order> getOldestOrderPerStatus(OrderStatus status) {
+        return getOrderByStatus(status).stream()
+                .sorted((o1, o2) -> o1.createdAt().compareTo(o2.createdAt()))
+                .findFirst();
     }
 }

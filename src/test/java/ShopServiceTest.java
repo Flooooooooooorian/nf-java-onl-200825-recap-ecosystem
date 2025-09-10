@@ -3,6 +3,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Instant;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -83,5 +84,20 @@ class ShopServiceTest {
         //THEN
         List<Order> expected = Collections.emptyList();
         assertEquals(actual, expected);
+    }
+
+    @Test
+    void getOldestOrderPerStatus() {
+        ShopService shopService = new ShopService();
+        List<String> productsIds = List.of("1");
+        Order expectedOrder1 = shopService.addOrder(productsIds);
+        Order expectedOrder2 = shopService.addOrder(productsIds);
+        Order expectedOrder3 = shopService.addOrder(productsIds);
+        Order expectedOrder4 = shopService.addOrder(productsIds);
+
+        Optional<Order> actual = shopService.getOldestOrderPerStatus(OrderStatus.PROCESSING);
+
+        assertTrue(actual.isPresent());
+        assertEquals(actual.get(), expectedOrder1);
     }
 }
