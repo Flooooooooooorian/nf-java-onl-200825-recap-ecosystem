@@ -3,6 +3,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -40,13 +41,14 @@ class OrderMapRepoTest {
         repo.addOrder(newOrder);
 
         //WHEN
-        Order actual = repo.getOrderById("1");
+        Optional<Order> actual = repo.getOrderById("1");
 
         //THEN
         Product product1 = new Product("1", "Apfel");
         Order expected = new Order("1", now, List.of(product1));
 
-        assertEquals(actual, expected);
+        assertTrue(actual.isPresent());
+        assertEquals(actual.get(), expected);
     }
 
     @Test
@@ -64,7 +66,8 @@ class OrderMapRepoTest {
         Product product1 = new Product("1", "Apfel");
         Order expected = new Order("1", now, List.of(product1));
         assertEquals(actual, expected);
-        assertEquals(repo.getOrderById("1"), expected);
+        assertTrue(repo.getOrderById("1").isPresent());
+        assertEquals(repo.getOrderById("1").get(), expected);
     }
 
     @Test
@@ -76,6 +79,6 @@ class OrderMapRepoTest {
         repo.removeOrder("1");
 
         //THEN
-        assertNull(repo.getOrderById("1"));
+        assertTrue(repo.getOrderById("1").isEmpty());
     }
 }
