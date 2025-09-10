@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,9 +17,9 @@ class ShopServiceTest {
         Order actual = shopService.addOrder(productsIds);
 
         //THEN
-        Order expected = new Order("-1", List.of(new Product("1", "Apfel")));
-        assertEquals(expected.products(), actual.products());
-        assertNotNull(expected.id());
+        Order expected = new Order("-1", Instant.now(), List.of(new Product("1", "Apfel")));
+        assertEquals(actual.id(), expected.id());
+        assertEquals(actual.products(), expected.products());
     }
 
     @Test
